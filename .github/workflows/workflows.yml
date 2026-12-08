@@ -16,14 +16,14 @@ jobs:
         # in supporting newer versions.
         php-versions: ['8.3']
     steps:
-      - uses: actions/checkout@v7
-      - uses: "shivammathur/setup-php@v2"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: ${{ matrix.php-versions }}
         env:
           COMPOSER_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: "Install dependencies"
-        uses: "ramsey/composer-install@v4"
+        uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
       - name: "Run PHP CS Fixer"
         run: |
           ./vendor/bin/php-cs-fixer --allow-risky=yes --dry-run fix --diff
@@ -34,14 +34,14 @@ jobs:
       matrix:
         php-versions: ['8.2', '8.3', '8.4']
     steps:
-      - uses: actions/checkout@v7
-      - uses: "shivammathur/setup-php@v2"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: ${{ matrix.php-versions }}
         env:
           COMPOSER_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: "Install dependencies"
-        uses: "ramsey/composer-install@v4"
+        uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
       - name: "Run PHPStan"
         run: |
           ./vendor/bin/phpstan analyse --no-progress
@@ -53,8 +53,8 @@ jobs:
         php-versions: ['8.2', '8.3', '8.4']
         dependency-versions: ['highest', 'lowest']
     steps:
-      - uses: actions/checkout@v7
-      - uses: "shivammathur/setup-php@v2"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: ${{ matrix.php-versions }}
         env:
@@ -64,7 +64,7 @@ jobs:
       - name: Setup problem matchers for PHPUnit
         run: echo "::add-matcher::${{ runner.tool_cache }}/phpunit.json"
       - name: "Install dependencies"
-        uses: "ramsey/composer-install@v4"
+        uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
         with:
           dependency-versions: ${{ matrix.dependency-versions }}
       - name: "Prepare for tests"
@@ -73,6 +73,6 @@ jobs:
         run: |
           ./vendor/bin/phpunit
       - name: Upload coverage reports to Codecov with GitHub Action
-        uses: codecov/codecov-action@v7
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         env:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
