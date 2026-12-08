@@ -8,7 +8,7 @@ use PHPUnit\Framework\TestCase;
 use Pinto\tests\fixtures\Lists\PintoSingleDirectoryObjectList;
 
 /**
- * @covers \Pinto\List\SingleDirectoryObjectListTrait
+ * @see \Pinto\List\SingleDirectoryObjectListTrait
  */
 final class PintoSingleDirectoryObjectListTest extends TestCase
 {

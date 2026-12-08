@@ -9,7 +9,7 @@ use Pinto\List\Resource\ObjectListEnumResource;
 use Pinto\tests\fixtures\Lists\PintoList;
 
 /**
- * @coversDefaultClass \Pinto\List\Resource\ObjectListEnumResource
+ * @see ObjectListEnumResource
  */
 final class PintoObjectListEnumResourceTest extends TestCase
 {

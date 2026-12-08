@@ -9,7 +9,7 @@ use Pinto\Resource\ResourceCollection;
 use Pinto\Resource\ResourceInterface;
 
 /**
- * @coversDefaultClass \Pinto\Resource\ResourceCollection
+ * @see ResourceCollection
  */
 final class PintoResourceCollectionTest extends TestCase
 {
@@ -18,7 +18,7 @@ final class PintoResourceCollectionTest extends TestCase
         $collection = ResourceCollection::create([]);
         static::expectException(\LogicException::class);
         static::expectExceptionMessage('Collection is immutable');
-        $collection[] = $this->createMock(ResourceInterface::class);
+        $collection[] = static::createStub(ResourceInterface::class);
     }
 
     public function testImmutabilityOffsetUnset(): void

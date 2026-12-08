@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Pinto\tests;
 
+use PHPUnit\Framework\Attributes\CoversMethod;
 use PHPUnit\Framework\TestCase;
 use Pinto\Exception\PintoMissingObjectMapping;
 use Pinto\List\Resource\ObjectListEnumResource;
@@ -12,8 +13,9 @@ use Pinto\tests\fixtures\Objects\CanonicalProduct\PintoObjectCanonicalProductChi
 use Pinto\tests\fixtures\Objects\CanonicalProduct\PintoObjectCanonicalProductRoot;
 
 /**
- * @coversDefaultClass \Pinto\PintoMapping
+ * @see PintoMapping
  */
+#[CoversMethod(PintoMapping::class, 'getBuilder')]
 final class PintoMappingTest extends TestCase
 {
     public function testPintoMapping(): void
@@ -54,9 +56,6 @@ final class PintoMappingTest extends TestCase
         $pintoMapping->getBuilder($component);
     }
 
-    /**
-     * @covers \Pinto\PintoMapping::getBuilder
-     */
     public function testGetBuilder(): void
     {
         $pintoMapping = new PintoMapping(
@@ -71,7 +70,6 @@ final class PintoMappingTest extends TestCase
 
         $component = fixtures\Objects\PintoObject::create('Foo');
         $builder = $pintoMapping->getBuilder($component);
-        static::assertIsCallable($builder);
 
         $result = $builder();
         static::assertEquals('Foo', $result->pintoGet('test_variable'));

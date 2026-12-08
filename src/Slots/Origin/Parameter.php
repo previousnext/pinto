@@ -34,7 +34,7 @@ final class Parameter
                 [$this->className, $this->functionName],
                 $this->parameterName,
             );
-        } catch (\ReflectionException|\InvalidArgumentException $e) {
+        } catch (\ReflectionException $e) {
             throw new \InvalidArgumentException(previous: $e);
         }
     }

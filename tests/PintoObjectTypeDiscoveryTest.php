@@ -16,7 +16,7 @@ use Pinto\Slots;
 use Pinto\tests\fixtures\Objects\Faulty\PintoObjectZeroObjectTypeAttributes;
 
 /**
- * @coversDefaultClass \Pinto\ObjectType\ObjectTypeDiscovery
+ * @see ObjectTypeDiscovery
  */
 final class PintoObjectTypeDiscoveryTest extends TestCase
 {
@@ -60,7 +60,7 @@ final class PintoObjectTypeDiscoveryTest extends TestCase
         static::expectException(PintoObjectTypeDefinition::class);
         static::expectExceptionMessage(sprintf('Resource for %s is not a %s', PintoObjectZeroObjectTypeAttributes::class, ObjectListEnumResource::class));
 
-        $resource = $this->createMock(ResourceInterface::class);
+        $resource = static::createStub(ResourceInterface::class);
         ObjectTypeDiscovery::definitionForThemeObject(PintoObjectZeroObjectTypeAttributes::class, $resource, definitionDiscovery: new \Pinto\DefinitionDiscovery());
     }
 }

@@ -6,73 +6,105 @@ on:
   pull_request:
     branches:
       - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   code-style:
+    name: Code style
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        # Fixer only needs to run on the latest stable. Fixer is also laggard
-        # in supporting newer versions.
-        php-versions: ['8.3']
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
-          php-version: ${{ matrix.php-versions }}
+          php-version: '8.5'
+          coverage: none
+          tools: composer:v2
         env:
           COMPOSER_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: "Install dependencies"
+      - name: Validate composer.json
+        run: composer validate --strict --no-check-lock
+      - name: Install dependencies
         uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
-      - name: "Run PHP CS Fixer"
-        run: |
-          ./vendor/bin/php-cs-fixer --allow-risky=yes --dry-run fix --diff
+      - name: Run PHP CS Fixer
+        run: ./vendor/bin/php-cs-fixer --allow-risky=yes --dry-run fix --diff
 
   static-analysis:
+    name: PHPStan (PHP ${{ matrix.php-version }})
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     strategy:
+      fail-fast: false
       matrix:
-        php-versions: ['8.2', '8.3', '8.4']
+        php-version: ['8.3', '8.4', '8.5', '8.6']
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
-          php-version: ${{ matrix.php-versions }}
+          php-version: ${{ matrix.php-version }}
+          coverage: none
+          tools: composer:v2
         env:
           COMPOSER_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: "Install dependencies"
+      - name: Install dependencies
         uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
-      - name: "Run PHPStan"
-        run: |
-          ./vendor/bin/phpstan analyse --no-progress
+      - name: Run PHPStan
+        run: ./vendor/bin/phpstan analyse --no-progress --error-format=github
 
   tests:
+    name: PHPUnit (PHP ${{ matrix.php-version }}, ${{ matrix.dependency-versions }})
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     strategy:
+      fail-fast: false
       matrix:
-        php-versions: ['8.2', '8.3', '8.4']
+        php-version: ['8.3', '8.4', '8.5', '8.6']
         dependency-versions: ['highest', 'lowest']
+        include:
+          # Coverage is collected and uploaded from a single job.
+          - php-version: '8.5'
+            dependency-versions: 'highest'
+            coverage: true
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
-          php-version: ${{ matrix.php-versions }}
+          php-version: ${{ matrix.php-version }}
+          coverage: ${{ matrix.coverage && 'pcov' || 'none' }}
+          tools: composer:v2
         env:
           COMPOSER_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Setup problem matchers for PHP
         run: echo "::add-matcher::${{ runner.tool_cache }}/php.json"
       - name: Setup problem matchers for PHPUnit
         run: echo "::add-matcher::${{ runner.tool_cache }}/phpunit.json"
-      - name: "Install dependencies"
+      - name: Install dependencies
         uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
         with:
           dependency-versions: ${{ matrix.dependency-versions }}
-      - name: "Prepare for tests"
-        run: "mkdir -p build/logs"
-      - name: "Run tests"
-        run: |
-          ./vendor/bin/phpunit
-      - name: Upload coverage reports to Codecov with GitHub Action
+      - name: Run tests
+        if: ${{ !matrix.coverage }}
+        run: ./vendor/bin/phpunit
+      - name: Run tests with coverage
+        if: ${{ matrix.coverage }}
+        run: ./vendor/bin/phpunit --coverage-clover build/logs/clover.xml
+      - name: Upload coverage reports to Codecov
+        if: ${{ matrix.coverage }}
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          files: build/logs/clover.xml
         env:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}

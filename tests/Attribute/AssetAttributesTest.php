@@ -4,18 +4,17 @@ declare(strict_types=1);
 
 namespace Pinto\tests\Attribute;
 
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Pinto\Asset\AssetLibraryPaths;
 use Pinto\Attribute\Asset;
 
 use function Safe\realpath;
 
-/**
- * @covers \Pinto\Attribute\Asset\Css
- * @covers \Pinto\Attribute\Asset\ExternalCss
- * @covers \Pinto\Attribute\Asset\ExternalJs
- * @covers \Pinto\Attribute\Asset\Js
- */
+#[CoversClass(Asset\Css::class)]
+#[CoversClass(Asset\ExternalCss::class)]
+#[CoversClass(Asset\ExternalJs::class)]
+#[CoversClass(Asset\Js::class)]
 final class AssetAttributesTest extends TestCase
 {
     public function testJs(): void
@@ -28,7 +27,7 @@ final class AssetAttributesTest extends TestCase
     }
 
     /**
-     * @covers \Pinto\Attribute\Asset\Js::getLibraryPaths
+     * @see Asset\Js::getLibraryPaths()
      */
     public function testJsFileMissing(): void
     {
@@ -55,7 +54,7 @@ final class AssetAttributesTest extends TestCase
     }
 
     /**
-     * @covers \Pinto\Attribute\Asset\Css::getLibraryPaths
+     * @see Asset\Css::getLibraryPaths()
      */
     public function testCssFileMissing(): void
     {
