@@ -16,14 +16,14 @@ jobs:
         # in supporting newer versions.
         php-versions: ['8.3']
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
       - uses: "shivammathur/setup-php@v2"
         with:
           php-version: ${{ matrix.php-versions }}
         env:
           COMPOSER_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: "Install dependencies"
-        uses: "ramsey/composer-install@v2"
+        uses: "ramsey/composer-install@v4"
       - name: "Run PHP CS Fixer"
         run: |
           ./vendor/bin/php-cs-fixer --allow-risky=yes --dry-run fix --diff
@@ -34,14 +34,14 @@ jobs:
       matrix:
         php-versions: ['8.2', '8.3', '8.4']
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
       - uses: "shivammathur/setup-php@v2"
         with:
           php-version: ${{ matrix.php-versions }}
         env:
           COMPOSER_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: "Install dependencies"
-        uses: "ramsey/composer-install@v1"
+        uses: "ramsey/composer-install@v4"
       - name: "Run PHPStan"
         run: |
           ./vendor/bin/phpstan analyse --no-progress
@@ -53,7 +53,7 @@ jobs:
         php-versions: ['8.2', '8.3', '8.4']
         dependency-versions: ['highest', 'lowest']
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
       - uses: "shivammathur/setup-php@v2"
         with:
           php-version: ${{ matrix.php-versions }}
@@ -64,7 +64,7 @@ jobs:
       - name: Setup problem matchers for PHPUnit
         run: echo "::add-matcher::${{ runner.tool_cache }}/phpunit.json"
       - name: "Install dependencies"
-        uses: "ramsey/composer-install@v2"
+        uses: "ramsey/composer-install@v4"
         with:
           dependency-versions: ${{ matrix.dependency-versions }}
       - name: "Prepare for tests"
@@ -73,6 +73,6 @@ jobs:
         run: |
           ./vendor/bin/phpunit
       - name: Upload coverage reports to Codecov with GitHub Action
-        uses: codecov/codecov-action@v5
+        uses: codecov/codecov-action@v7
         env:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
