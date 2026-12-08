@@ -84,7 +84,7 @@ final class ObjectTypeDiscovery
 
         // Try the enum case.
         $rCase = new \ReflectionEnumUnitCase($case::class, $case->name);
-        $attr = $rCase->getAttributes(ObjectTypeInterface::class, \ReflectionAttribute::IS_INSTANCEOF)[0] ?? null;
+        $attr = \array_first($rCase->getAttributes(ObjectTypeInterface::class, \ReflectionAttribute::IS_INSTANCEOF));
         $slotInstance = $attr?->newInstance();
         if (null !== $slotInstance) {
             return [$attr->getName(), $slotInstance->getDefinition($originalCase ?? $case, $objectClassReflection)];
@@ -93,7 +93,7 @@ final class ObjectTypeDiscovery
         // Try the enum.
         $enumClassName = $case::class;
         $rEnum = new \ReflectionClass($enumClassName);
-        $attr = $rEnum->getAttributes(ObjectTypeInterface::class, \ReflectionAttribute::IS_INSTANCEOF)[0] ?? null;
+        $attr = \array_first($rEnum->getAttributes(ObjectTypeInterface::class, \ReflectionAttribute::IS_INSTANCEOF));
         $slotInstance = $attr?->newInstance();
         if (null !== $slotInstance) {
             return [$attr->getName(), $slotInstance->getDefinition($originalCase ?? $case, $objectClassReflection)];

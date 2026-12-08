@@ -115,13 +115,9 @@ final class CanonicalProduct
             $candidates[] = $resource->pintoEnum::class;
         }
 
-        foreach ($candidates as $className) {
-            $objectClassReflection = new \ReflectionClass($className);
-            if ([] !== $objectClassReflection->getAttributes(static::class)) {
-                return true;
-            }
-        }
-
-        return false;
+        return \array_any(
+            $candidates,
+            static fn (string $className): bool => [] !== (new \ReflectionClass($className))->getAttributes(static::class),
+        );
     }
 }
