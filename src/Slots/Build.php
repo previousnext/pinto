@@ -36,7 +36,7 @@ final class Build
     {
         /** @var \SplObjectStorage<\UnitEnum, mixed> $slotObjValues */
         $slotObjValues = new \SplObjectStorage();
-        $slotNames = \array_map(fn (Slot $slot): \UnitEnum|string => $slot->name, $slotList->toArray());
+        $slotNames = \array_values(\array_map(fn (Slot $slot): \UnitEnum|string => $slot->name, $slotList->toArray()));
 
         return new static($slotObjValues, [], $slotNames);
     }

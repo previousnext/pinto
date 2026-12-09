@@ -27,7 +27,6 @@ final class PintoSlotsOriginsTest extends TestCase
     {
         $constructor = (new \ReflectionClass(Origin\EnumCase::class))->getConstructor() ?? throw new \LogicException('impossible');
         $origin = (new \ReflectionClass(Origin\EnumCase::class))->newInstanceWithoutConstructor();
-        $constructor->setAccessible(true);
         $constructor->invokeArgs($origin, ['class name', 'case name']);
 
         static::expectException(\InvalidArgumentException::class);
@@ -60,7 +59,6 @@ final class PintoSlotsOriginsTest extends TestCase
     {
         $constructor = (new \ReflectionClass(Origin\Parameter::class))->getConstructor() ?? throw new \LogicException('impossible');
         $origin = (new \ReflectionClass(Origin\Parameter::class))->newInstanceWithoutConstructor();
-        $constructor->setAccessible(true);
         $constructor->invokeArgs($origin, ['parameter name', '__construct', PintoObjectSlotsBasic::class]);
 
         static::expectException(\InvalidArgumentException::class);

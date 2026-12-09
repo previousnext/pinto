@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use PHPUnit\Framework\Attributes\CoversMethod;
 use PHPUnit\Framework\TestCase;
 use Pinto\CanonicalProduct\Attribute\CanonicalProduct;
 use Pinto\CanonicalProduct\Exception\PintoMultipleCanonicalProduct;
@@ -25,6 +26,7 @@ use Pinto\tests\fixtures\Objects\CanonicalProduct\PintoObjectCanonicalProductOnL
 use Pinto\tests\fixtures\Objects\CanonicalProduct\PintoObjectCanonicalProductRoot;
 use Pinto\tests\fixtures\Objects\CanonicalProduct\PintoObjectCanonicalProductWithoutAttrChild;
 
+#[CoversMethod(CanonicalProduct::class, 'discoverCanonicalProductObjectClasses')]
 final class PintoCanonicalProductTest extends TestCase
 {
     public function testCreate(): void
@@ -59,9 +61,6 @@ final class PintoCanonicalProductTest extends TestCase
         PintoObjectCanonicalProductContestedRoot::factoryCreate();
     }
 
-    /**
-     * @covers \Pinto\CanonicalProduct\Attribute\CanonicalProduct::discoverCanonicalProductObjectClasses
-     */
     public function testDiscoverCanonicalProductObjectClasses(): void
     {
         static::expectException(PintoMultipleCanonicalProduct::class);
@@ -73,9 +72,6 @@ final class PintoCanonicalProductTest extends TestCase
         CanonicalProduct::discoverCanonicalProductObjectClasses($definitionDiscovery);
     }
 
-    /**
-     * @covers \Pinto\CanonicalProduct\Attribute\CanonicalProduct::discoverCanonicalProductObjectClasses
-     */
     public function testDiscoverCanonicalProductHierarchy(): void
     {
         $definitionDiscovery = new DefinitionDiscovery();
@@ -98,8 +94,6 @@ final class PintoCanonicalProductTest extends TestCase
      * └── P1
      *     ├── C1
      *     └── C2
-     *
-     * @covers \Pinto\CanonicalProduct\Attribute\CanonicalProduct::discoverCanonicalProductObjectClasses
      */
     public function testDiscoverCanonicalProductHierarchyContested(): void
     {
@@ -118,8 +112,6 @@ final class PintoCanonicalProductTest extends TestCase
      * Ensure object hierarchy stops on the first object without #[CanonicalProduct].
      *
      * Ensure hierarchy stops at PintoObjectCanonicalProductHierarchyGrandParent instead of going up the chain to PintoObjectCanonicalProductHierarchyGreatGrandParent.
-     *
-     * @covers \Pinto\CanonicalProduct\Attribute\CanonicalProduct::discoverCanonicalProductObjectClasses
      */
     public function testDiscoverCanonicalProductHierarchyStopsAtFirstNonCanonical(): void
     {

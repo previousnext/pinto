@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Pinto\tests;
 
+use PHPUnit\Framework\Attributes\CoversMethod;
 use PHPUnit\Framework\TestCase;
 use Pinto\Attribute\Asset\Css;
 use Pinto\Attribute\Asset\ExternalCss;
@@ -23,12 +24,12 @@ use Pinto\tests\fixtures\Objects\PintoObjectBuildDefinitionMismatch;
 
 use function Safe\realpath;
 
+#[CoversMethod(\Pinto\Object\ObjectTrait::class, 'pintoBuild')]
+#[CoversMethod(LibraryBuilder::class, 'expandLibraryPaths')]
 final class PintoTest extends TestCase
 {
     /**
      * Tests where an object build method doesn't fulfill required keys.
-     *
-     * @covers \Pinto\Object\ObjectTrait::pintoBuild
      */
     public function testPintoBuildDefinitionMismatchException(): void
     {
@@ -39,7 +40,7 @@ final class PintoTest extends TestCase
     }
 
     /**
-     * @covers \Pinto\tests\PintoTestUtility::definitions
+     * @see PintoTestUtility::definitions()
      */
     public function testThemeDefinitions(): void
     {
@@ -65,9 +66,6 @@ final class PintoTest extends TestCase
         ), $definition2);
     }
 
-    /**
-     * @covers \Pinto\Library\LibraryBuilder::expandLibraryPaths
-     */
     public function testLibraries(): void
     {
         static::assertEquals([
@@ -138,9 +136,6 @@ final class PintoTest extends TestCase
         );
     }
 
-    /**
-     * @covers \Pinto\Object\ObjectTrait::pintoBuild
-     */
     public function testObjectExtends(): void
     {
         $object = PintoObjectExtends1::create('Foo bar!');

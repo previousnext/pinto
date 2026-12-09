@@ -4,3 +4,13 @@ parameters:
 		- ./src
 		- ./tests
 	reportUnmatchedIgnoredErrors: true
+	ignoreErrors:
+		# PHPUnit 13.5 deprecates expectExceptionMessage() in favour of
+		# expectExceptionMessageIs(), which does not exist in PHPUnit 12. PHPUnit 12
+		# is required while PHP 8.3 is supported. Remove when PHP 8.3 is dropped.
+		-
+			identifier: method.deprecated
+			message: '#^Call to deprecated method expectExceptionMessage\(\) of class PHPUnit\\Framework\\TestCase#'
+			paths:
+				- tests/*
+			reportUnmatched: false

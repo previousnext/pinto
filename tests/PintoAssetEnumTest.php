@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use PHPUnit\Framework\Attributes\CoversMethod;
 use PHPUnit\Framework\TestCase;
 use Pinto\Attribute\Asset\Css;
 use Pinto\Attribute\Asset\Js;
@@ -11,12 +12,11 @@ use Pinto\tests\fixtures\Lists\AssetGlob\PintoListAssetEnum;
 /**
  * Test asset attribute at enum level.
  */
+#[CoversMethod(Pinto\List\ObjectListTrait::class, 'assets')]
 final class PintoAssetEnumTest extends TestCase
 {
     /**
      * Test asset attribute above enum.
-     *
-     * @covers \Pinto\List\ObjectListTrait::assets
      */
     public function testEnumAssetAttribute(): void
     {

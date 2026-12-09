@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Pinto\tests;
 
+use PHPUnit\Framework\Attributes\CoversMethod;
 use PHPUnit\Framework\TestCase;
 use Pinto\Attribute\Asset\Css;
 use Pinto\Attribute\Asset\Js;
@@ -17,10 +18,12 @@ use function Safe\realpath;
  *
  * @see PintoListNoDefinitions
  */
+#[CoversMethod(\Pinto\List\ObjectListTrait::class, 'assets')]
+#[CoversMethod(LibraryBuilder::class, 'expandLibraryPaths')]
 final class PintoNoDefinitionsTest extends TestCase
 {
     /**
-     * @covers \Pinto\tests\PintoTestUtility::definitions
+     * @see PintoTestUtility::definitions()
      */
     public function testNoThemeDefinitions(): void
     {
@@ -28,17 +31,13 @@ final class PintoNoDefinitionsTest extends TestCase
     }
 
     /**
-     * @covers \Pinto\tests\PintoTestUtility::definitions
+     * @see PintoTestUtility::definitions()
      */
     public function testResourceClass(): void
     {
         static::assertNull(PintoListNoDefinitions::No_Definition_With_Assets->getClass());
     }
 
-    /**
-     * @covers \Pinto\List\ObjectListTrait::assets
-     * @covers \Pinto\Library\LibraryBuilder::expandLibraryPaths
-     */
     public function testAssets(): void
     {
         static::assertEquals([

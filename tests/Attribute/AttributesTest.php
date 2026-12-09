@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Pinto\tests\Attribute;
 
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Pinto\Attribute;
 use Pinto\Attribute\Build;
@@ -13,10 +14,8 @@ use Pinto\tests\fixtures\Objects\Build\Faulty\PintoMissingBuildMethodObject;
 use Pinto\tests\fixtures\Objects\Build\Faulty\PintoMultipleBuildMethodObject;
 use Pinto\tests\fixtures\Objects\Build\PintoBuildMethodObject;
 
-/**
- * @covers \Pinto\Attribute\Build
- * @covers \Pinto\Attribute\DependencyOn
- */
+#[CoversClass(Build::class)]
+#[CoversClass(Attribute\DependencyOn::class)]
 final class AttributesTest extends TestCase
 {
     public function testDependencyOn(): void
@@ -47,7 +46,7 @@ final class AttributesTest extends TestCase
     }
 
     /**
-     * @covers \Pinto\Attribute\Build::buildMethodForThemeObject
+     * @see Build::buildMethodForThemeObject()
      */
     public function testBuildMethodForThemeObject(): void
     {
@@ -56,7 +55,7 @@ final class AttributesTest extends TestCase
     }
 
     /**
-     * @covers \Pinto\Attribute\Build::buildMethodForThemeObject
+     * @see Build::buildMethodForThemeObject()
      */
     public function testZeroBuildAttributes(): void
     {
@@ -66,7 +65,7 @@ final class AttributesTest extends TestCase
     }
 
     /**
-     * @covers \Pinto\Attribute\Build::buildMethodForThemeObject
+     * @see Build::buildMethodForThemeObject()
      */
     public function testMultipleBuildAttributes(): void
     {

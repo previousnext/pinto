@@ -22,7 +22,7 @@ trait ObjectListTrait
         $rCase = new \ReflectionEnumUnitCase($this::class, $this->name);
 
         /** @var Definition|null $definitionAttr */
-        $definitionAttr = ($rCase->getAttributes(Definition::class)[0] ?? null)?->newInstance();
+        $definitionAttr = \array_first($rCase->getAttributes(Definition::class))?->newInstance();
         if (null === $definitionAttr) {
             return null;
         }

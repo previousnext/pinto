@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Pinto\tests;
 
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\CoversMethod;
 use PHPUnit\Framework\TestCase;
 use Pinto\Exception\PintoObjectTypeDefinition;
 use Pinto\Exception\Slots\UnknownValue;
@@ -34,8 +36,12 @@ use Pinto\tests\fixtures\Objects\Slots\PintoObjectSlotsRenameParent;
 use Pinto\tests\fixtures\Objects\Slots\PintoObjectSlotsSetInvalidSlot;
 
 /**
- * @coversDefaultClass \Pinto\PintoMapping
+ * @see \Pinto\PintoMapping
  */
+#[CoversMethod(\Pinto\Attribute\ObjectType\Slots::class, '__construct')]
+#[CoversMethod(Slots\Attribute\ModifySlots::class, '__construct')]
+#[CoversClass(Slots\Attribute\RenameSlot::class)]
+#[CoversClass(Slots\RenameSlots::class)]
 final class PintoSlotsTest extends TestCase
 {
     public function testSlotsAttribute(): void
@@ -83,9 +89,6 @@ final class PintoSlotsTest extends TestCase
         $build->pintoGet(SlotEnum::Slot3);
     }
 
-    /**
-     * @covers \Pinto\Attribute\ObjectType\Slots::__construct
-     */
     public function testSlotsExplicitEnumClass(): void
     {
         // Call \Pinto\ObjectType\ObjectTypeDiscovery::definitionForThemeObject
@@ -100,9 +103,6 @@ final class PintoSlotsTest extends TestCase
         ]), $slotsDefinition->slots);
     }
 
-    /**
-     * @covers \Pinto\Attribute\ObjectType\Slots::__construct
-     */
     public function testPintoObjectSlotsBindPromotedPublic(): void
     {
         [1 => $slotsDefinition] = \Pinto\ObjectType\ObjectTypeDiscovery::definitionForThemeObject(PintoObjectSlotsBindPromotedPublic::class, PintoListSlots::PintoObjectSlotsBindPromotedPublic, definitionDiscovery: new \Pinto\DefinitionDiscovery());
@@ -124,9 +124,6 @@ final class PintoSlotsTest extends TestCase
         static::assertEquals(42.0, $build->pintoGet('unionType'));
     }
 
-    /**
-     * @covers \Pinto\Attribute\ObjectType\Slots::__construct
-     */
     public function PintoObjectSlotsBindPromotedPublicNonConstructor(): void
     {
         [1 => $slotsDefinition] = \Pinto\ObjectType\ObjectTypeDiscovery::definitionForThemeObject(PintoObjectSlotsBindPromotedPublicNonConstructor::class, PintoListSlots::PintoObjectSlotsBindPromotedPublicNonConstructor, definitionDiscovery: new \Pinto\DefinitionDiscovery());
@@ -252,9 +249,6 @@ final class PintoSlotsTest extends TestCase
         ]), $slotsDefinition->slots);
     }
 
-    /**
-     * @covers \Pinto\Slots\Attribute\ModifySlots::__construct
-     */
     public function testModifySlotsAttributeNamedParameters(): void
     {
         static::expectException(\LogicException::class);
@@ -262,9 +256,6 @@ final class PintoSlotsTest extends TestCase
         new Slots\Attribute\ModifySlots('');
     }
 
-    /**
-     * @covers \Pinto\Slots\Attribute\ModifySlots::__construct
-     */
     public function testModifySlotsAttributeAddMissingSlots(): void
     {
         static::expectException(\LogicException::class);
@@ -339,10 +330,6 @@ final class PintoSlotsTest extends TestCase
         new \Pinto\Attribute\ObjectType\Slots('');
     }
 
-    /**
-     * @covers \Pinto\Slots\Attribute\RenameSlot
-     * @covers \Pinto\Slots\RenameSlots
-     */
     public function testRenameSlots(): void
     {
         $definitionDiscovery = new \Pinto\DefinitionDiscovery();

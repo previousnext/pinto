@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use PHPUnit\Framework\Attributes\CoversMethod;
 use PHPUnit\Framework\TestCase;
 use Pinto\Asset\AssetLibraryPaths;
 use Pinto\Attribute\Asset\Css;
@@ -16,6 +17,8 @@ use function Safe\realpath;
  *
  * @see PintoListAssetGlob
  */
+#[CoversMethod(Css::class, 'getLibraryPaths')]
+#[CoversMethod(Js::class, 'getLibraryPaths')]
 final class PintoAssetGlobTest extends TestCase
 {
     /**
@@ -24,9 +27,6 @@ final class PintoAssetGlobTest extends TestCase
      * Each are relative to the asset directory.
      * There is no implied relevance to the PHP object location, nor is there a
      * requirement for a #[Definition].
-     *
-     * @covers \Pinto\Attribute\Asset\Css::getLibraryPaths
-     * @covers \Pinto\Attribute\Asset\Js::getLibraryPaths
      */
     public function testGlob(): void
     {

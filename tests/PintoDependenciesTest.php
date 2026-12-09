@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Pinto\tests;
 
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\CoversMethod;
 use PHPUnit\Framework\TestCase;
 use Pinto\Attribute\DependencyOn;
 use Pinto\CanonicalProduct\Attribute\CanonicalProduct;
@@ -24,13 +26,11 @@ use Pinto\tests\fixtures\Objects\DependencyOn\PintoObjectDependencyOnParent;
  *
  * @see PintoListDependencies
  */
+#[CoversMethod(\Pinto\List\ObjectListTrait::class, 'assets')]
+#[CoversClass(DependencyOn::class)]
+#[CoversMethod(LibraryBuilder::class, 'solveDeps')]
 final class PintoDependenciesTest extends TestCase
 {
-    /**
-     * @covers \Pinto\List\ObjectListTrait::assets
-     * @covers \Pinto\Attribute\DependencyOn
-     * @covers \Pinto\Library\LibraryBuilder::solveDeps
-     */
     public function testAssets(): void
     {
         $pintoMapping = new \Pinto\PintoMapping(
